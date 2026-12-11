@@ -1,5 +1,0 @@
-import app from './app/app.js';
-app.listen(3000, () => {
-    console.log("Server running");
-});
-//# sourceMappingURL=server.js.map
