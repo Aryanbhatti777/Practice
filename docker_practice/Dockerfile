@@ -1,4 +1,6 @@
-FROM node:22
+#stage 1
+
+FROM node:22 AS build
 
 WORKDIR /app
 
@@ -12,4 +14,12 @@ COPY . .
 
 RUN npm run build
 
-CMD ["npm", "run", "start"]
+# stage 2.
+
+FROM gcr.io/distroless/nodejs22-debian13:nonroot
+
+WORKDIR /app
+
+COPY --from=build /app .
+
+CMD [ "/app/dist/server.js" ]
