@@ -31,6 +31,8 @@ services:
       retries: 3
     networks:
       - production
+    volumes:
+      - redis-data:/data
 
 
 
@@ -41,4 +43,4 @@ networks:
 
 volumes:
   mongo-data:
-    driver: local
+  redis-data:
