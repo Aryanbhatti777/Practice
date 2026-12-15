@@ -19,6 +19,8 @@ services:
       retries: 3
     networks:
       - production
+    volumes:
+      - mongo-data:/data/db
 
   redis:
     image: redis:8
@@ -30,6 +32,13 @@ services:
     networks:
       - production
 
+
+
 networks:
   production:
     driver: bridge
+
+
+volumes:
+  mongo-data:
+    driver: local
